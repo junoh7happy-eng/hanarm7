@@ -8,3 +8,6 @@ desktop.ini
 
 # 패키지 폴더
 node_modules/
+
+.vercel
+.env*

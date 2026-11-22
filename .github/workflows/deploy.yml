@@ -1,0 +1,24 @@
+# main 브랜치에 push하면 Vercel에 자동으로 배포합니다.
+name: Vercel 배포
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  VERCEL_ORG_ID: team_MTA0IuKevazNItZYNLxH3s7F
+  VERCEL_PROJECT_ID: prj_LCybLgwSi4ycAjEu8R0k7XbkncFr
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Vercel에 배포
+        run: npx --yes vercel@66.6.0 deploy --prod --yes --token="${{ secrets.VERCEL_TOKEN }}"
