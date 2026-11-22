@@ -1,0 +1,10 @@
+# Claude 개인 설정
+.claude/
+
+# Windows / macOS 시스템 파일
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# 패키지 폴더
+node_modules/
